@@ -1,0 +1,118 @@
+/* Reset default margins for the whole app to 0 when on this page so it's truly full screen */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Prevent body scroll, let container scroll */
+  background-color: #000;
+}
+
+/* Container for reels */
+.home-container {
+  height: 100vh;
+  width: 100vw;
+  max-width: 600px; /* Mobile first, cap max width on desktop */
+  margin: 0 auto;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory; /* Enable vertical scroll snapping */
+  scroll-behavior: smooth;
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.home-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Reel */
+.video-reel {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start; /* Snap precisely to the start of the viewport Element */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+}
+
+/* Video Player */
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Fill container completely without stretching */
+}
+
+/* Overlaid Content */
+.video-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, transparent 100%); /* Smooth fade at bottom to make text readable */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.video-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px; /* Lift off bottom edge */
+}
+
+/* 2-Line Truncated Description */
+.video-description {
+  color: white;
+  font-size: 1rem;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 500;
+  margin: 0;
+  width: 85%; /* Leave room on right side if we ever add like/share buttons */
+  
+  /* CSS magic for 2-line truncation */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limit to exactly 2 lines */
+  line-clamp: 2; /* Standard property for compatibility */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+/* Visit Store Button - Light & Aesthetic */
+.visit-store-btn {
+  background: rgba(255, 255, 255, 0.9); /* Almost solid white */
+  color: #1a1a1a; /* Dark text for contrast */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease, background 0.2s ease;
+  width: 100%; /* Stretch across mobile */
+}
+
+.visit-store-btn:active {
+  transform: scale(0.97);
+  background: rgba(240, 240, 240, 0.95);
+}
+
+/* On Desktop - slightly smaller relative button so it's not massive */
+@media (min-width: 600px) {
+  .visit-store-btn {
+    width: auto;
+    min-width: 180px;
+  }
+}
